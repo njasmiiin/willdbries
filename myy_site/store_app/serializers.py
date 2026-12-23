@@ -160,11 +160,6 @@ class ReviewSerializer(serializers.ModelSerializer):
         fields = ['id','user','product','star','text','created_date','review_user']
 
 
-#class CartSerializer(serializers.ModelSerializer):
-   # class Meta:
-    #    model = Cart
-     #   fields = '__all__'
-
 class CartItemSerializer(serializers.ModelSerializer):
     product =  ProductListSerializer(read_only=True)
     product_id = serializers.PrimaryKeyRelatedField(queryset=Product.objects.all(),
@@ -173,11 +168,10 @@ class CartItemSerializer(serializers.ModelSerializer):
     total_price = serializers.SerializerMethodField()
     class Meta:
         model = CartItem
-        fields = ['id','product','product_id',' quantity','total_price']
+        fields = ['id','product','product_id','quantity','total_price']
 
     def get_total_price(self,obj):
         return obj.get_total_price()
-
 
 
 class CartSerializer(serializers.ModelSerializer):
